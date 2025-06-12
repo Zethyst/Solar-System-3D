@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar System - Interactive 3D Exploration</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="icon" type="image/png" href="./image/solar-system.png" />
+    <meta property="og:type" content="website" />
+  </head>
+  <body>
+    <!-- Loading Screen -->
+    <div id="loadingScreen">
+      <div class="loading-content">
+        <div class="loading-title">SOLAR SYSTEM</div>
+        <div class="loading-spinner"></div>
+        <div class="loading-text">Loading cosmic experience...</div>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <div class="header">
+      <div class="header-content">
+        <div class="logo">SOLAR SYSTEM</div>
+        <div class="controls">
+          <button class="btn" id="pauseBtn">⏸️ Pause</button>
+          <button class="btn" id="resetBtn">🔄 Reset View</button>
+          <div class="speed-control">
+            <span class="speed-label">Speed:</span>
+            <input
+              type="range"
+              class="speed-slider"
+              id="speedSlider"
+              min="0"
+              max="20"
+              value="1"
+              step="0.1"
+            />
+            <span id="speedValue">1x</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Info Panel -->
+    <div class="info-panel">
+      <div class="info-title">🚀 Controls</div>
+      <div class="info-text">
+        <strong>Mouse:</strong> Drag to rotate view<br />
+        <strong>Scroll:</strong> Zoom in/out<br />
+        <strong>Hover:</strong> Planet information<br />
+        <strong>Space:</strong> Pause/Resume
+      </div>
+    </div>
+
+    <!-- Settings Panel -->
+    <div class="settings-panel">
+      <div class="settings-title">⚙️ Settings</div>
+      <div class="setting-group">
+        <div class="checkbox-container">
+          <div class="custom-checkbox checked" id="realViewCheckbox"></div>
+          <label class="setting-label">Realistic Lighting</label>
+        </div>
+        <div class="checkbox-container">
+          <div class="custom-checkbox checked" id="showPathCheckbox"></div>
+          <label class="setting-label">Show Orbital Paths</label>
+        </div>
+        <div class="checkbox-container">
+          <div class="custom-checkbox" id="showLabelsCheckbox"></div>
+          <label class="setting-label">Show Planet Labels</label>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div class="tooltip" id="tooltip">
+      <div class="tooltip-title" id="tooltipTitle">Planet Name</div>
+      <div class="tooltip-info" id="tooltipInfo">
+        <div class="tooltip-stat">
+          Distance from Sun: <span id="tooltipDistance">-</span>
+        </div>
+        <div class="tooltip-stat">
+          Radius: <span id="tooltipRadius">-</span>
+        </div>
+        <div class="tooltip-stat">
+          Orbital Period: <span id="tooltipPeriod">-</span>
+        </div>
+      </div>
+    </div>
+    <script src="script.js" type="module"></script>
+  </body>
+</html>
